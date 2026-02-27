@@ -1,0 +1,29 @@
+# Окружение Python (виртуальное окружение)
+venv/
+.venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Кэш тестов Pytest
+.pytest_cache/
+.cache/
+
+# Логи Selenium и драйверов
+geckodriver.log
+ghostdriver.log
+*.log
+
+# Файлы настроек IDE
+.vscode/
+.idea/
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+
+
