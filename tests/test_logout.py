@@ -1,13 +1,13 @@
-from selenium.webdriver.support.ui import WebDriverWait
+import pytest
+import helpers
+import urls  
+from locators import Locators
 from selenium.webdriver.support import expected_conditions as EC
 
-import conftest
-from locators import Locators
-from constants import LOGIN_PAGE
-
 class TestStellarBurgers:
-        def test_logout_button(self, driver, logged_user):
-            conftest.wait_for_element_located(driver, time=7, locator=Locators.LOGOUT_BUTTON, condition=EC.presence_of_element_located)
-            driver.find_element(*Locators.LOGOUT_BUTTON).click()
-            conftest.wait_for_element_located(driver, time=7, locator=Locators.LOGIN_BUTTON, condition=EC.presence_of_element_located)
-            assert LOGIN_PAGE == driver.current_url
+    def test_logout_button(self, driver, logged_user):
+        """Проверка выхода из аккаунта по кнопке «Выход»"""
+        
+        helpers.wait_for_element_located(driver, locator=Locators.LOGOUT_BUTTON, time=7, condition=EC.element_to_be_clickable).click()
+        helpers.wait_for_element_located(driver, locator=Locators.LOGIN_BUTTON, time=7)
+        assert driver.current_url == urls.LOGIN_PAGE

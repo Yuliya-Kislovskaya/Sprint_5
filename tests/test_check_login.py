@@ -1,11 +1,11 @@
-from selenium.webdriver.support import expected_conditions as EC
-import conftest
+import pytest
+import helpers
+import urls  
 from locators import Locators
-from constants import PROFILE_CABINET
+from selenium.webdriver.support import expected_conditions as EC
 
 class TestStellarBurgers:
     def test_login(self, driver, logged_user):
-        conftest.wait_for_element_located(driver, time=17, locator=Locators.PERSONAL_ACCOUNT, condition=EC.presence_of_element_located)
-        driver.find_element(*Locators.PERSONAL_ACCOUNT).click()
-        conftest.wait_for_element_located(driver, time=17, locator=Locators.LOGOUT_BUTTON, condition=EC.presence_of_element_located)
-        assert PROFILE_CABINET == driver.current_url
+        helpers.wait_for_element_located(driver, locator=Locators.PERSONAL_ACCOUNT, time=17, condition=EC.element_to_be_clickable).click()
+        helpers.wait_for_element_located(driver, locator=Locators.LOGOUT_BUTTON, time=17)
+        assert driver.current_url == urls.PROFILE_PAGE

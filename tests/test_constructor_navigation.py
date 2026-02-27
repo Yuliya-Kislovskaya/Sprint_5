@@ -1,27 +1,18 @@
 import pytest
 from selenium.webdriver.support import expected_conditions as EC
-import conftest
+import helpers
 from locators import Locators
 
 class TestStellarBurgers:
-    def test_button_bread(self, driver):
-        # Переходим на соусы, чтобы "разбудить" вкладку булок
-        conftest.wait_for_element_located(driver, time=5, locator=Locators.SAUCE_BUTTON, condition=EC.element_to_be_clickable)
-        driver.find_element(*Locators.SAUCE_BUTTON).click()
+
+    @pytest.mark.parametrize("locator", [Locators.BULKI_BUTTON, Locators.SAUCE_BUTTON, Locators.FILLING_BUTTON])
+    def test_constructor_tabs(self, driver, locator):
+        if locator == Locators.BULKI_BUTTON:
+            helpers.wait_for_element_located(driver, Locators.SAUCE_BUTTON, 5, EC.element_to_be_clickable)
+            driver.find_element(*Locators.SAUCE_BUTTON).click()
+               
+        helpers.wait_for_element_located(driver, locator, 5, EC.element_to_be_clickable)
+        driver.find_element(*locator).click()
         
-        # Возвращаемся на булки
-        driver.find_element(*Locators.BULKI_BUTTON).click()
-        # Проверяем наличие класса активной вкладки
-        assert 'tab_tab_type_current' in driver.find_element(*Locators.BULKI_BUTTON).get_attribute('class')
-
-    def test_button_sauces(self, driver):
-        # Кликаем на соусы
-        conftest.wait_for_element_located(driver, time=5, locator=Locators.SAUCE_BUTTON, condition=EC.element_to_be_clickable)
-        driver.find_element(*Locators.SAUCE_BUTTON).click()
-        assert 'tab_tab_type_current' in driver.find_element(*Locators.SAUCE_BUTTON).get_attribute('class')
-
-    def test_button_filling(self, driver):
-        # Кликаем на начинки
-        conftest.wait_for_element_located(driver, time=5, locator=Locators.FILLING_BUTTON, condition=EC.element_to_be_clickable)
-        driver.find_element(*Locators.FILLING_BUTTON).click()
-        assert 'tab_tab_type_current' in driver.find_element(*Locators.FILLING_BUTTON).get_attribute('class')
+        tab_class = driver.find_element(*locator).get_attribute('class')
+        assert 'tab_tab_type_current' in tab_class

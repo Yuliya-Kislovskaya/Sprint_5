@@ -21,5 +21,5 @@ class Locators():
     LOGO_STELLAR_BURGERS = (By.XPATH, '//div/a[@href="/"]')# Лого сайта
     CONSTRUCTOR_BUTTON =  (By.XPATH, '//p[text()="Конструктор"]')# Кнопка "Конструктор"
     CREATE_BURGER = (By.XPATH, '//h1[text()="Соберите бургер"]')# Элемент "Соберите Бургер"
-
+    ORDER_BUTTON = (By.XPATH, ".//button[text()='Оформить заказ']") #Кнопка "Оформить заказ"
 
